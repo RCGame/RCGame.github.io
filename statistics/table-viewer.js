@@ -11,6 +11,7 @@ const SharedEnums = window.SharedEnums || {};
 const {
   AcrylicTouchableEnum = {},
   InstrumentEnum = {},
+  MidiTransportType = {},
   PlatformEnum = {},
   PracticeCategoriesEnum = {},
   IntervalsPracticeModeEnum = {},
@@ -118,6 +119,9 @@ function mapEnumValue(key, value, row) {
 
   if (keyLower === "instrument") {
     return InstrumentEnum[value] ?? value;
+  }
+  if (keyLower === "miditransport") {
+    return MidiTransportType[value] ?? value;
   }
   if (keyLower === "platform") {
     return PlatformEnum[value] ?? value;

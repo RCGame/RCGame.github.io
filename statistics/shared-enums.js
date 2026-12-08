@@ -71,7 +71,13 @@
       15: "Bassoon",
       16: "Saxophone",
       17: "Trombone",
-      18: "Tuba"
+      18: "Tuba",
+      19: "Midi Interface"
+    }),
+    MidiTransportType: Object.freeze({
+      0: "Unknown",
+      1: "USB",
+      2: "Bluetooth"
     }),
     PlatformEnum: Object.freeze({
       0: "iOS",
