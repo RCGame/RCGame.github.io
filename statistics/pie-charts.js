@@ -57,6 +57,11 @@ const PIE_CHART_META = [
     title: "Clapping sessions by star achievement",
     description: "Percentage of Clapping sessions with a recorded star achievement.",
     emptyMessage: "No Clapping star-achievement data found."
+  },
+  {
+    title: "Sessions by full-version status",
+    description: "Percentage of all sessions where isFullVersion is true, false, or unknown.",
+    emptyMessage: "No session data found."
   }
 ];
 
@@ -83,7 +88,8 @@ function renderPieCharts(items) {
       keys.auralCategory
     ),
     buildPercentageRows(items, keys.rhythmInputMode, PIE_CHART_ENUMS.rhythmInputMode),
-    buildClappingStarRows(items, keys.rhythmInputMode, keys.star)
+    buildClappingStarRows(items, keys.rhythmInputMode, keys.star),
+    buildFullVersionRows(items, keys.isFullVersion)
   ];
 
   rowsByChart.forEach((rows, index) => renderChartPanel(index, rows));
@@ -104,6 +110,7 @@ function findDataKeys(items) {
     musicTheoryCategory: findKey(items, "musictheorycategory"),
     auralCategory: findKey(items, "auralcategory"),
     rhythmInputMode: findKey(items, "rhythminputmode"),
+    isFullVersion: findKey(items, "isfullversion"),
     star: findKey(items, "stars"),
     language: findKey(items, "language") || findKey(items, "languageregion")
   };
@@ -176,6 +183,28 @@ function buildClappingStarRows(items, rhythmInputModeKey, starKey) {
     matchesEnum(item && item[rhythmInputModeKey], 1, PIE_CHART_ENUMS.rhythmInputMode)
   );
   return buildPercentageRows(clappingSessions, starKey, {}, false, mapStarValue);
+}
+
+function buildFullVersionRows(items, fullVersionKey) {
+  const counts = { True: 0, False: 0, Unknown: 0 };
+  let total = 0;
+
+  for (const item of items) {
+    if (!isRecord(item)) continue;
+
+    const value = fullVersionKey ? item[fullVersionKey] : undefined;
+    const label = value === true ? "True" : value === false ? "False" : "Unknown";
+    counts[label] += 1;
+    total += 1;
+  }
+
+  if (!total) return [];
+
+  return Object.entries(counts).map(([label, count]) => ({
+    label,
+    count,
+    percentage: (count / total) * 100
+  }));
 }
 
 function buildPercentageRows(
