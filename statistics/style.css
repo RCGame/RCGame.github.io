@@ -197,16 +197,24 @@ tbody tr:hover {
   min-height: 0;
 }
 
-.active-users-page #output {
+.active-users-page #output,
+.session-count-page #output {
   overflow-y: hidden;
 }
 
-.active-users-page .chart-panel {
+.active-users-page .chart-panel,
+.session-count-page .chart-panel {
   min-height: 0;
 }
 
-.active-users-page .chart-canvas-wrap {
+.active-users-page .chart-canvas-wrap,
+.session-count-page .chart-canvas-wrap {
   min-height: 0;
+}
+
+.session-count-page .chart-panel {
+  width: max-content;
+  min-width: 100%;
 }
 
 th.sortable { cursor: pointer; user-select: none; }
